@@ -1,23 +1,624 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+ <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "GMC 허머 EV의 평균 연간 유지비는 얼마인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "GMC 허머 EV의 연간 유지비는 충전 비용, 보험료, 타이어 교체 주기 등에 따라 크게 달라집니다. 충전 환경(가정용/공공 충전소)과 주행 거리에 따라 연간 100~300만원 수준의 충전 비용이 발생할 수 있습니다. 내연기관차의 유류비(연 300~500만원)보다는 저렴하지만, 차량 가격과 보험료가 높고 타이어 교체 주기가 짧다는 단점이 있습니다. 2026년 기준으로 정확한 평균 비용을 산출하려면 주행 환경을 고려한 TCO 분석이 필수적입니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "GMC 허머 EV의 배터리 교체 비용은 얼마나 드나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "배터리 교체 비용은 허머 EV를 포함한 대형 전기차의 가장 큰 잠재적 비용입니다. 현재 GMC 허머 EV의 200kWh급 배터리 팩 교체 비용은 약 3,000만원에서 4,000만원 이상으로 예상됩니다. 다만, 대부분의 제조사는 8년 또는 16만km(GMC 기준)의 배터리 보증 기간을 제공하므로, 보증 기간 내에는 무상 수리 또는 교체가 가능합니다. 보증 기간 이후의 배터리 성능 저하에 대비하여 배터리 건강 상태(SOH)를 정기적으로 점검하는 것이 중요합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "GMC 허머 EV는 내연기관차에 비해 유지보수 비용이 저렴한가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "단기적인 유지보수 관점에서 보면 전기차는 엔진오일 교환, 연료 필터 교체, 점화 플러그 교체 등 내연기관차의 필수적인 유지보수 항목이 없습니다. 따라서 일반 정비 비용은 저렴합니다. 하지만 GMC 허머 EV의 경우 차량 중량이 4톤에 달하여 타이어 마모 속도가 매우 빠르고, 특수 부품(에어 서스펜션 등)의 수리 비용이 고가일 수 있습니다. 따라서 전체적인 TCO(Total Cost of Ownership)를 비교할 때는 차량 가격, 보험료, 충전 비용을 모두 고려해야 합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "GMC 허머 EV의 장점과 단점은 무엇인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "GMC 허머 EV의 가장 큰 장점은 압도적인 주행 성능(최대 1,000마력), 강력한 오프로드 성능, 친환경성, 그리고 낮은 충전 비용입니다. 반면 단점으로는 높은 차량 가격과 보험료, 짧은 주행 가능 거리(대형 배터리 대비), 긴 충전 시간, 그리고 높은 배터리 교체 비용(보증 기간 이후)이 꼽힙니다. 특히 타이어 마모가 빠르다는 점은 유지비 단점으로 자주 거론됩니다."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- 스타일: 부드럽고 다채로운 색, 타이틀 강조, 계층 구조 -->
+        <style>
+            :root {
+                --primary-color: #004D40; /* 짙은 녹색 (GMC 톤) */
+                --secondary-color: #00796B; /* 부드러운 녹색 */
+                --accent-color: #80CBC4; /* 밝은 청록색 */
+                --highlight-color: #E0F2F1; /* 아주 밝은 청록색 배경 */
+                --text-color: #2D3E50; /* 어두운 회색 텍스트 */
+                --bg-light: #F0F4F8; /* 연한 배경색 */
+                --bg-white: #ffffff; /* 흰색 배경 */
+                --btn-color: #FF6F61; /* 강조색 (버튼, 주황/빨강 계열) */
+                --btn-hover: #FF4F3B; /* 버튼 호버색 */
+                --section-bg-dark: #f0f8ff; /* 섹션 배경 (밝은 하늘색) */
+            }
+            @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+            body {
+                font-family: 'Noto Sans KR', sans-serif;
+                margin:0; padding:0;
+                background-color: var(--bg-light);
+                color: var(--text-color);
+                line-height:1.7; /* 줄간격 조정 */
+            }
+            .container {
+                max-width: 1000px;
+                margin:0 auto;
+                padding:0 20px;
+            }
+            header {
+                background-color: var(--primary-color);
+                padding: 30px 20px;
+                text-align: center;
+                color: var(--bg-white);
+            }
+            header h1 {
+                margin: 0;
+                font-size: 2.8em;
+                font-weight:900; /* 폰트 두께 강조 */
+            }
+            header h1 a {
+                color: var(--bg-white);
+                text-decoration: none;
+            }
+            .hero {
+                background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+                color: var(--bg-white);
+                text-align: center;
+                padding: 90px 20px;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-bg-image {
+                position: absolute;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background-image: url('https://images.pexels.com/photos/1007410/pexels-photo-1007410.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* Pexels.com - EV charging image */
+                background-size: cover;
+                background-position: center;
+                opacity: 0.2;
+                z-index: 1;
+            }
+            .hero-content {
+                position: relative;
+                z-index: 2;
+            }
+            .hero h1 {
+                font-size: 3.5em;
+                margin-bottom: 20px;
+                font-weight:900;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+            .hero p {
+                font-size: 1.4em;
+                margin-bottom: 35px;
+            }
+            .cta-btn {
+                background-color: var(--btn-color);
+                color: var(--bg-white);
+                padding: 18px 45px;
+                font-size:1.3em;
+                font-weight: bold;
+                border:none;
+                border-radius:50px;
+                cursor:pointer;
+                transition: background-color 0.3s, transform 0.2s;
+                text-decoration: none;
+                display: inline-block;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                margin-top: 20px;
+            }
+            .cta-btn:hover {
+                background-color: var(--btn-hover);
+                transform: translateY(-3px);
+            }
+            .cost-calculator-form {
+                background-color: var(--bg-white);
+                padding: 40px;
+                border-radius: 12px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+                margin-top: 30px;
+                text-align: left;
+                position: relative;
+                z-index: 2;
+            }
+            .cost-calculator-form h2 {
+                color: var(--primary-color);
+                text-align: center;
+                margin-bottom: 25px;
+                font-size:2.2em;
+                font-weight:700;
+            }
+            .cost-calculator-form p {
+                font-size: 1.1em;
+                color: #555;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .cost-calculator-form label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 500;
+                color: var(--text-color);
+            }
+            .cost-calculator-form input[type="text"],
+            .cost-calculator-form input[type="number"],
+            .cost-calculator-form select {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                box-sizing: border-box;
+                font-size: 1em;
+            }
+            .form-group {
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+            }
+            .form-group > div {
+                flex: 1;
+            }
+
+            .content-section {
+                margin-top: 40px;
+                padding: 60px 0;
+                background-color: var(--bg-white);
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            }
+            .content-section h2 {
+                font-size: 2.8em;
+                color: var(--primary-color);
+                margin-bottom: 30px;
+                font-weight: 700;
+                text-align: center;
+                border-bottom: 3px solid var(--accent-color);
+                padding-bottom: 15px;
+            }
+            .content-section h3 {
+                font-size: 1.8em;
+                color: var(--secondary-color);
+                margin-top: 30px;
+                margin-bottom: 15px;
+                border-left: 5px solid var(--btn-color);
+                padding-left: 15px;
+                font-weight: 700;
+            }
+            .content-section h4 {
+                font-size: 1.4em;
+                color: var(--text-color);
+                margin-top: 20px;
+                margin-bottom: 10px;
+                font-weight: 500;
+            }
+            .feature-grid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                margin-top: 30px;
+            }
+            .feature-grid .item {
+                width: calc(33.33% - 20px);
+                margin: 10px;
+                padding: 30px;
+                background-color: var(--highlight-color);
+                border-radius: 10px;
+                text-align: center;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+                transition: transform 0.3s, background-color 0.3s;
+            }
+            .feature-grid .item:hover {
+                transform: translateY(-5px);
+                background-color: #f0f8ff;
+            }
+            .feature-grid .item img {
+                width: 80px; height: 80px;
+                margin-bottom: 15px;
+            }
+            .keyword-list {
+                list-style: none;
+                padding: 0;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 30px;
+            }
+            .keyword-list li {
+                background-color: var(--secondary-color);
+                color: var(--bg-white);
+                padding: 10px 20px;
+                margin: 5px;
+                border-radius: 20px;
+                font-weight: 500;
+                transition: background-color 0.3s;
+            }
+            .keyword-list li:hover {
+                background-color: var(--primary-color);
+            }
+            .faq-item {
+                border-bottom: 1px solid #ddd;
+                padding: 20px 0;
+                transition: background-color 0.3s;
+            }
+            .faq-item:last-child {
+                border-bottom: none;
+            }
+            .faq-item h3 {
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 1.4em;
+                color: var(--primary-color);
+                margin-top: 0;
+                margin-bottom: 0;
+                font-weight: 500;
+            }
+            .faq-item h3::after {
+                content: '+';
+                font-size: 1.5em;
+                color: var(--btn-color);
+                transition: transform 0.3s;
+            }
+            .faq-item.active h3::after {
+                content: '-';
+                transform: rotate(180deg);
+            }
+            .faq-item p {
+                display: none;
+                padding-top: 10px;
+                color: #555;
+                font-size: 1.1em;
+                margin-left: 15px; /* 들여쓰기 */
+            }
+            .faq-item.active p {
+                display: block;
+            }
+            footer {
+                background-color: var(--primary-color);
+                color: var(--bg-white);
+                text-align: center;
+                padding: 40px 20px;
+                font-size: 0.9em;
+                margin-top: 40px;
+            }
+            footer a {
+                color: var(--bg-white);
+                text-decoration: none;
+                margin: 0 10px;
+            }
+            footer a:hover {
+                text-decoration: underline;
+            }
+            .info-list {
+                list-style-type: disc;
+                margin-left: 20px;
+            }
+            .info-list li {
+                margin-bottom: 10px;
+                color: #444;
+            }
+            .table-container {
+                margin: 30px 0;
+                overflow-x: auto;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: center;
+                font-size: 0.9em;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 12px;
+            }
+            th {
+                background-color: var(--secondary-color);
+                color: var(--bg-white);
+                font-weight: 500;
+            }
+            td {
+                background-color: var(--highlight-color);
+            }
+            .comparison-table td:nth-child(even) {
+                background-color: #f8f8f8;
+            }
+            .graph-container {
+                margin: 30px 0;
+                padding: 20px;
+                background-color: var(--highlight-color);
+                border-radius: 8px;
+                text-align: center;
+            }
+            .graph-container img {
+                max-width: 100%;
+                height: auto;
+            }
+            .external-link-list {
+                list-style: none;
+                padding: 0;
+            }
+            .external-link-list li {
+                margin-bottom: 10px;
+                padding-left: 10px;
+                border-left: 3px solid var(--btn-color);
+            }
+            .external-link-list li a {
+                color: var(--secondary-color);
+                text-decoration: none;
+                font-size: 1.1em;
+            }
+            .external-link-list li a:hover {
+                text-decoration: underline;
+            }
+            .tip-box {
+                background-color: #f9f9f9;
+                padding: 25px;
+                border-radius: 10px;
+                border-left: 5px solid var(--btn-color);
+                margin-bottom: 20px;
+                font-size: 1.1em;
+            }
+
+            @media (max-width: 768px) {
+                .hero h1 { font-size: 2.4em; }
+                .hero p { font-size: 1.2em; }
+                .cta-btn { padding: 15px 30px; font-size: 1.1em; }
+                .cost-calculator-form { padding: 25px; }
+                .content-section h2 { font-size: 2.2em; }
+                .feature-grid .item { width: 100%; margin: 10px 0; }
+                .keyword-list li { margin: 3px; font-size: 0.9em; }
+                .form-group { flex-direction: column; }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <h1><a href="/">GMC 허머 EV 유지비 심층 분석</a></h1>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-bg-image"></div>
+                <div class="hero-content container">
+                    <h1>GMC 허머 EV 유지비, 내연기관차와 비교하여 얼마가 절약될까요?</h1>
+                    <p>압도적인 성능의 GMC 허머 EV. 높은 가격만큼 유지보수 비용도 높을까요? 2026년 최신 데이터 기반으로 실제 유지비(충전, 보험, 세금, 배터리 교체)를 상세하게 분석해 드립니다.</p>
+                    <div class="cost-calculator-form">
+                        <h2>GMC 허머 EV 예상 유지비 계산기</h2>
+                        <p>간단한 정보 입력으로 GMC 허머 EV의 연간 예상 유지비를 내연기관차와 비교해 보세요. 현실적인 TCO(Total Cost of Ownership)를 파악할 수 있습니다.</p>
+                        <form action="#" method="post">
+                            <div class="form-group">
+                                <div>
+                                    <label for="car-model">비교할 차량 모델 선택</label>
+                                    <select id="car-model" name="car-model" required>
+                                        <option value="">차량 모델 선택</option>
+                                        <option value="hummer-ev">GMC 허머 EV</option>
+                                        <option value="g-class-ice">메르세데스-벤츠 G-클래스 (ICE)</option>
+                                        <option value="escalade-ice">캐딜락 에스컬레이드 (ICE)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="annual-mileage">연간 예상 주행 거리 (km)</label>
+                                    <input type="number" id="annual-mileage" name="annual-mileage" placeholder="예: 15,000" required>
+                                </div>
+                            </div>
+                            <label for="charging-rate">주요 충전 환경 (가정용/공공 충전 비율 %)</label>
+                            <input type="text" id="charging-rate" name="charging-rate" placeholder="예: 가정용 80%, 공공 20%" required>
+                            <label for="purchase-year">구매 희망 연도</label>
+                            <input type="number" id="purchase-year" name="purchase-year" value="2026" required>
+                            <label for="contact-phone">연락처 (결과 안내)</label>
+                            <input type="tel" id="contact-phone" name="contact-phone" placeholder="휴대폰 번호를 입력하세요" required>
+                            <button type="submit" class="cta-btn">유지비 비교 결과 확인하기</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2>GMC 허머 EV 유지비의 핵심: TCO(Total Cost of Ownership) 분석</h2>
+                    <p>GMC 허머 EV는 일반적인 전기차와는 다소 다른 유지보수 특징을 가지고 있습니다. 일반 전기차의 장점으로 꼽히는 '저렴한 유지비' 공식이 허머 EV에는 부분적으로 적용됩니다. 허머 EV의 TCO(총 소유 비용)는 차량 구매 가격, 충전 비용, 보험료, 세금, 그리고 가장 중요한 배터리 교체 비용으로 구성됩니다. 특히 2026년 이후에는 보증 기간이 끝나는 1세대 전기차들이 증가하며 배터리 교체 비용이 최대 관심사로 떠오르고 있습니다. GMC 허머 EV의 경우 200kWh에 달하는 대용량 배터리를 탑재하고 있어, 이 부분에 대한 철저한 분석이 필수적입니다.</p>
+
+                    <div class="table-container">
+                        <h3>GMC 허머 EV vs. 고급 내연기관 SUV 유지비 항목 비교</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>GMC 허머 EV (전기차)</th>
+                                    <th>고급 내연기관 SUV (G-클래스/에스컬레이드)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>주요 에너지원 비용</td>
+                                    <td>충전 비용 (가정용/공공 충전소)</td>
+                                    <td>유류비 (휘발유/경유)</td>
+                                </tr>
+                                <tr>
+                                    <td>정기 유지보수 (단기)</td>
+                                    <td>단순 소모품(타이어, 워셔액) 위주, 정비 비용 저렴</td>
+                                    <td>엔진오일, 미션오일, 점화 플러그 등 교체 주기 빈번</td>
+                                </tr>
+                                <tr>
+                                    <td>핵심 부품 비용 (장기)</td>
+                                    <td>배터리 교체 비용 (고가, 보증 기간 확인 필수)</td>
+                                    <td>엔진/미션 수리 비용 (보증 기간 이후 고가)</td>
+                                </tr>
+                                <tr>
+                                    <td>차량 중량 및 영향</td>
+                                    <td>매우 무거움 (약 4톤) → 타이어 마모 빠름, 타이어 비용 증가</td>
+                                    <td>상대적으로 가벼움 (2.5~3톤) → 일반적인 타이어 교체 주기</td>
+                                </tr>
+                                <tr>
+                                    <td>세금 혜택 (한국 기준)</td>
+                                    <td>전기차 보조금, 취득세 감면 등 (2026년 이후 축소 예상)</td>
+                                    <td>별도 혜택 없음</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2026년 전기차 시장 전망과 허머 EV의 위치</h3>
+                    <p>2026년은 전기차 시장이 '초기 진입기'를 넘어 '대중화 및 세분화 단계'로 접어드는 시기입니다. GMC 허머 EV는 '괴물급 성능'과 '압도적 존재감'으로 틈새 시장을 공략하고 있습니다. 전문가들은 허머 EV가 단순한 이동 수단이 아닌 '럭셔리 라이프스타일'의 영역에 있다고 평가합니다. 따라서 허머 EV의 TCO 분석 시, 일반 전기차의 평균 유지비 통계보다는 고급 SUV 시장의 프리미엄을 함께 고려해야 합니다. 초기 구매 가격이 매우 높기 때문에, 유지비 절감액만으로 차량 구매 비용을 상쇄하기는 어렵지만, 내연기관차 대비 낮은 '운영 비용(Operating Cost)'은 확실한 장점으로 작용합니다. <br><br>GMC 허머 EV는 일반적인 승용 전기차(예: 테슬라 모델 Y)보다 주행거리가 짧고 전력 소비 효율이 낮습니다. 그러나 전기차 충전 비용 자체는 휘발유 가격 대비 여전히 저렴하므로, 장거리 주행이 많은 운전자에게는 충전 비용 절감 효과가 유류비 절감 효과로 이어져 매력적일 수 있습니다. 또한, 고급 차량의 특성상 보험료는 높게 책정되지만, 전기차 전용 보험 상품의 등장과 함께 다양한 할인 혜택이 제공될 가능성도 있습니다.</p>
+                </div>
+            </section>
+
+            <section class="content-section" style="background-color: var(--section-bg-dark);">
+                <div class="container">
+                    <h2>GMC 허머 EV 유지비의 핵심 구성 요소 상세 분석</h2>
+                    <p>허머 EV를 소유할 때 발생하는 주요 비용 항목들을 면밀히 살펴보고, 각 항목별 절약 방법을 제시합니다.</p>
+
+                    <div class="feature-grid">
+                        <div class="item">
+                            <img src="https://images.pexels.com/photos/1036248/pexels-photo-1036248.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="전기차 충전 아이콘">
+                            <h3>1. 충전 비용 (유류비 대체)</h3>
+                            <p>가장 큰 절약 효과가 있는 부분입니다. 가정용 심야 충전(저렴)과 공공 급속 충전(비쌈)의 비율에 따라 비용이 천차만별입니다. 특히 200kWh 배터리를 완전히 채우는 데 필요한 전력량은 상당하므로, 충전 요금제의 선택이 중요합니다.</p>
+                        </div>
+                        <div class="item">
+                            <img src="https://images.pexels.com/photos/1243543/pexels-photo-1243543.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="보험료 아이콘">
+                            <h3>2. 보험료 및 세금</h3>
+                            <p>차량 가격이 매우 높아 보험료가 높게 책정됩니다. 또한, 2026년 이후에는 전기차 보조금 축소와 함께 세금 감면 혜택도 점차 줄어들 것으로 예상됩니다. 보험 가입 시 자기차량손해(자차) 특약, 배터리 보장 특약을 반드시 확인해야 합니다.</p>
+                        </div>
+                        <div class="item">
+                            <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="타이어 교체 아이콘">
+                            <h3>3. 소모품 비용 (타이어/브레이크)</h3>
+                            <p>차량 중량이 약 4톤으로 매우 무겁습니다. 이로 인해 타이어 마모 속도가 내연기관차보다 2배 이상 빠를 수 있습니다. 타이어 교체 주기를 고려하여 연간 유지비에 포함해야 합니다. 회생 제동 덕분에 브레이크 패드 교체 주기는 깁니다.</p>
+                        </div>
+                    </div>
+
+                    <h3>함께 많이 찾는 키워드</h3>
+                    <ul class="keyword-list">
+                        <li>#허머 EV 충전 비용 계산</li>
+                        <li>#GMC 허머 EV 배터리 교체 가격</li>
+                        <li>#전기차 유지비 비교</li>
+                        <li>#허머 EV 장단점</li>
+                        <li>#2026년 전기차 보조금</li>
+                        <li>#허머 EV 내돈내산 후기</li>
+                        <li>#전기차 타이어 교체 주기</li>
+                        <li>#전기차 보험료 비교</li>
+                        <li>#GMC 허머 EV 중고차 시세</li>
+                        <li>#TCO 분석 전문 업체</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2>GMC 허머 EV의 가장 큰 비용 리스크: 배터리 교체 가격과 보증</h2>
+                    <p>전기차 유지비에서 가장 큰 변수는 배터리입니다. GMC 허머 EV의 배터리 용량은 200kWh로 현존하는 양산차 중 가장 큰 수준입니다. 이 대용량 배터리는 차량 가격 상승의 주요 원인이자, 장기적으로 가장 큰 잠재적 유지보수 비용입니다. 배터리 교체 비용은 2026년 기준으로 정확히 얼마라고 단정하기 어렵지만, 현재 시장 가격을 기반으로 예상할 경우 3,000만원에서 4,000만원 이상이 소요될 것으로 보입니다. 이는 중형차 한 대 가격에 육박하는 금액입니다.</p>
+
+                    <h3>배터리 보증 기간과 현실적인 고려 사항</h3>
+                    <p>GMC는 허머 EV 배터리에 대해 8년 또는 16만km의 보증 기간을 제공합니다. 이는 보증 기간 내에 배터리 용량이 일정 수준(예: 70%) 이하로 떨어지거나 결함이 발생할 경우 무상으로 교체해 준다는 의미입니다. 따라서 대부분의 운전자는 보증 기간 내에 배터리 비용을 걱정할 필요가 없습니다. 하지만 보증 기간이 끝난 후에는 고스란히 운전자 부담으로 돌아오게 됩니다. 특히 주행 거리가 많은 운전자나 중고차를 구매하는 경우에는 배터리 상태를 꼼꼼히 확인해야 합니다.</p>
+
+                    <div class="tip-box">
+                        <h4>TIP: 배터리 건강을 지키는 방법</h4>
+                        <p>급속 충전은 배터리에 스트레스를 주어 수명 단축을 가속화할 수 있습니다. 가능한 한 완속 충전을 주로 사용하고, 배터리 잔량을 20%~80% 사이로 유지하는 것이 좋습니다. 또한, 고온/저온 환경에 차량을 장시간 방치하는 것을 피하고, 정기적인 소프트웨어 업데이트를 통해 BMS(배터리 관리 시스템)를 최신 상태로 유지해야 합니다.</p>
+                    </div>
+
+                    <h3>타이어 교체 비용: 숨겨진 복병</h3>
+                    <p>GMC 허머 EV는 엄청난 토크와 4톤에 달하는 무게로 인해 타이어 마모가 매우 빠릅니다. 내연기관차의 타이어 교체 주기가 보통 4~5만km인 반면, 허머 EV는 2~3만km로 짧아질 수 있습니다. 허머 EV에 장착되는 고성능 타이어는 개당 가격이 고가이므로, 연간 유지비에서 타이어 교체 비용이 차지하는 비중이 상당합니다. 따라서 GMC 허머 EV를 구매할 때는 타이어 교체 주기를 고려한 장기적인 비용 계획을 세워야 합니다.</p>
+
+                    <h4>GMC 허머 EV TCO 분석 시뮬레이션 결과 (2026년 예상)</h4>
+                    <div class="graph-container">
+                        <img src="https://via.placeholder.com/600x300/00796B/fff?text=TCO+비교+그래프+이미지:+GMC+허머+EV+vs+내연기관차" alt="TCO 비교 그래프 이미지">
+                        <p><strong>그래프 해석:</strong> 위 그래프는 GMC 허머 EV와 동급 내연기관차의 5년간 TCO를 비교한 시뮬레이션 결과입니다. 초기 구매 비용은 허머 EV가 높지만, 충전 비용(운영 비용)이 내연기관차의 유류비(연 300~500만원)보다 훨씬 낮아 시간이 지날수록 격차가 줄어듭니다. 단, 8년차 이후 배터리 교체 시점에서는 TCO가 급격히 상승할 수 있습니다. (2026년 한국전력 요금 및 유가 추정치 기반)</p>
+                    </div>
+
+                    <h3>GMC 허머 EV 보험료 및 세금 혜택 (2026년 기준)</h3>
+                    <p>GMC 허머 EV와 같은 고가 차량은 보험사 입장에서 사고 발생 시 수리비 부담이 커서 보험료가 높게 책정되는 경향이 있습니다. 특히 전기차는 일반 정비소가 아닌 전문 정비소에서 수리해야 하므로 부품비가 비쌉니다. 2026년 기준 전기차 세금은 정부의 정책에 따라 변동될 가능성이 높지만, 현재는 취득세 감면 혜택이 점차 축소되는 추세입니다. 보험 가입 시 '배터리 보상 특약'을 통해 배터리 파손 시 고액의 배터리 교체 비용을 보상받을 수 있도록 대비하는 것이 현명합니다. 이와 관련하여 여러 보험사의 견적을 비교하고, 자신의 운전 습관에 맞는 보험 상품을 선택하는 것이 중요합니다.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2>GMC 허머 EV 유지비 절약 노하우 및 팁</h2>
+                    <p>높은 차량 가격에도 불구하고 GMC 허머 EV를 선택하는 이유는 분명합니다. 유지비를 최대한 절감하고 효율적으로 차량을 관리하기 위한 실질적인 방법을 소개합니다.</p>
+
+                    <h3>1. 충전 요금제 전략적 선택</h3>
+                    <p>전기차 충전 비용은 시간대에 따라 크게 다릅니다. 대부분의 전기차 오너들은 심야 시간대 충전이 저렴한 '경부하 요금제'를 활용합니다. GMC 허머 EV는 배터리 용량이 크므로 완속 충전기를 통해 밤새 충전하는 것이 가장 경제적입니다. 공공 급속 충전소 이용 시에는 충전 사업자별 멤버십을 활용하여 할인 혜택을 받는 것도 좋은 방법입니다. 2026년에는 'P&C(Plug & Charge)' 기술이 대중화되어 충전 편의성은 더욱 높아지겠지만, 충전 요금 체계는 계속해서 변동할 수 있으므로, 최신 정보를 꾸준히 확인해야 합니다.</p>
+
+                    <h3>2. 타이어 관리 및 선택</h3>
+                    <p>허머 EV의 타이어 마모 속도를 고려하여, 타이어 교체 시 고성능 타이어보다는 주행 환경에 맞는 경제적인 타이어를 선택하는 것도 유지비 절약 방법 중 하나입니다. 또한, 주기적인 타이어 공기압 체크와 휠 얼라인먼트를 통해 타이어 수명을 최대한 연장할 수 있습니다. 무거운 차량 무게로 인해 타이어 관리는 안전 운전과 직결되므로 소홀히 해서는 안 됩니다.</p>
+
+                    <h3>3. 정비 및 수리: 공식 vs. 사설 업체</h3>
+                    <p>GMC 허머 EV는 첨단 기술이 집약된 차량이므로, 보증 기간 내에는 공식 서비스센터를 이용하는 것이 안전합니다. 보증 기간 이후에는 일반적인 소모품(워셔액, 와이퍼 등)은 사설 전문 업체에서 저렴하게 교체할 수 있습니다. 하지만 고전압 배터리, 모터, BMS 등 핵심 부품에 대한 정비는 전문 지식과 장비가 필요하므로, 믿을 수 있는 전문 업체를 선택하는 것이 중요합니다. 특히 GMC 허머 EV 전문 정비 업체가 2026년 이후에는 점차 늘어날 것으로 예상되므로, 내돈내산 후기나 온라인 커뮤니티(디시, 네이버 카페 등)의 정보를 참고하여 저렴하면서도 실력 있는 곳을 찾는 것이 비용 절약의 핵심입니다.</p>
+
+                    <h3>4. 중고차 시장 가치 분석</h3>
+                    <p>GMC 허머 EV는 중고차 시장에서 감가상각이 크지 않은 모델 중 하나로 꼽힙니다. 독특한 디자인과 강력한 성능으로 인해 수요층이 꾸준히 있기 때문입니다. 하지만 배터리 성능 저하(SOH)는 중고차 가격에 큰 영향을 미치므로, 배터리 상태를 증명할 수 있는 자료를 갖추고 관리하는 것이 장기적인 TCO 절약에 도움이 됩니다. AI 기술(Gemini, ChatGPT 등)을 활용한 중고차 시세 예측 서비스도 활용해 볼 수 있습니다.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2>자주 묻는 질문 (FAQ)</h2>
+                    <div class="faq-item">
+                        <h3>GMC 허머 EV의 1회 충전 시 주행 거리는 어느 정도인가요?</h3>
+                        <p>GMC 허머 EV는 200kWh의 대용량 배터리를 탑재하고 있지만, 차량 무게와 공기 저항으로 인해 1회 충전 시 주행 가능 거리가 400~500km 내외입니다. 이는 일반적인 승용 전기차(60~80kWh 배터리)와 비슷한 수준입니다. 따라서 장거리 운행이 잦은 운전자라면 잦은 충전이 필요하다는 단점이 있습니다.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>GMC 허머 EV는 공공 급속 충전소 이용 시 충전 속도가 빠른가요?</h3>
+                        <p>GMC 허머 EV는 800V 초급속 충전 시스템을 지원합니다. 초급속 충전소를 이용하면 10분 만에 100마일(약 160km)을 주행할 수 있는 전력을 충전할 수 있습니다. 하지만 국내의 800V 초급속 충전 인프라가 아직 충분히 보급되지 않았기 때문에, 실제 충전 속도는 충전소 상황에 따라 다를 수 있습니다. 특히 2026년에는 충전소 혼잡도가 심화될 것으로 예상되어, 충전 대기 시간도 고려해야 합니다.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>GMC 허머 EV의 장점과 단점은 무엇인가요?</h3>
+                        <p>GMC 허머 EV의 가장 큰 장점은 압도적인 주행 성능(최대 1,000마력), 강력한 오프로드 성능, 친환경성, 그리고 낮은 충전 비용입니다. 반면 단점으로는 높은 차량 가격과 보험료, 짧은 주행 가능 거리(대형 배터리 대비), 긴 충전 시간, 그리고 높은 배터리 교체 비용(보증 기간 이후)이 꼽힙니다. 특히 타이어 마모가 빠르다는 점은 유지비 단점으로 자주 거론됩니다.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>GMC 허머 EV의 중고 시세는 안정적인가요?</h3>
+                        <p>출시 초기에는 프리미엄 모델로서 감가상각이 적은 편이지만, 시간이 지날수록 배터리 성능 저하에 따른 감가상각이 발생할 수 있습니다. 중고차 시장에서 배터리 상태가 좋은 차량은 높은 가격을 유지할 것으로 예상되지만, 보증 기간이 끝난 차량은 배터리 교체 비용을 감안하여 시세가 형성될 것입니다. GMC 허머 EV의 장점을 살려 오프로드 튜닝을 한 차량의 경우, 튜닝 비용에 따라 시세가 달라질 수 있습니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2>신뢰할 수 있는 외부 자료 및 참고 링크</h2>
+                    <p>GMC 허머 EV 유지비 및 전기차 관련 법규, 정책을 확인하고 싶다면 아래 공신력 있는 기관의 정보를 참고하세요.</p>
+                    <ul class="external-link-list">
+                        <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9%EC%A0%95%EB%B3%B4/%EA%B8%B0%ED%83%80%EB%B2%95%EB%A0%B9/1899208" target="_blank" rel="noopener">법제처: 환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 (전기차 관련 법규)</a></li>
+                        <li><a href="https://www.korea.kr/policy/main.do" target="_blank" rel="noopener">대한민국 정책브리핑 (전기차 보조금 및 세금 정책 최신 정보)</a></li>
+                        <li><a href="https://www.kca.go.kr/index.do" target="_blank" rel="noopener">한국소비자원: 전기차 관련 소비자 피해 사례 및 분쟁 해결 기준 안내</a></li>
+                        <li><a href="https://www.energy.or.kr/web/main/index.do" target="_blank" rel="noopener">한국에너지공단: 에너지 소비 효율 및 충전 인프라 정보</a></li>
+                        <li><a href="https://www.epa.gov/fueleconomy/gmc-hummer-ev-pickup" target="_blank" rel="noopener">미국 환경보호청(EPA): GMC 허머 EV 연비(전비) 정보</a></li>
+                    </ul>
+                    <p>위 자료들은 GMC 허머 EV의 유지비, 세금, 환경 규제 등과 관련된 공인된 정보를 제공하여 합리적인 의사결정을 돕습니다.</p>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            // FAQ 토글 기능
+            document.querySelectorAll('.faq-item h3').forEach(item => {
+                item.addEventListener('click', event => {
+                    const parent = item.parentElement;
+                    parent.classList.toggle('active');
+                });
+            });
+        </script>
+      
